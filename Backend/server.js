@@ -1,4 +1,4 @@
-    require('dotenv').config()
+        require('dotenv').config()
     const cors = require('cors')
     const express = require('express')
     const connectedDB = require('./src/config/db')
@@ -8,9 +8,12 @@
 
     const app = express()
     app.use(express.json())
-    app.use(cors())
+   app.use(cors({
+  origin: "http://localhost:5173",  
+  credentials: true                 
+}))
     app.use(cookieParser())
-    const port = process.env.PORT || 4500
+    const port = process.env.PORT 
 
     app.use("/api/auth", router)
 

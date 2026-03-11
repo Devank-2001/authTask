@@ -1,90 +1,79 @@
-import { useForm } from 'react-hook-form';
-import axios from "axios"
-import { apiInstance } from '../Instances/Api.instance';
-const Register = ({ setToggle }) => {
-  // 1. Initialize the hook
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-    reset
-  } = useForm();
+import { useForm } from 'react-hook-form'
+import { apiInstance } from '../Instances/Api.instance'
 
-  // 2. Handle the submission
-  const onSubmit = async(data) => {
-      console.log("Form Data:", data);
-    let res = await apiInstance.post("/register", data);
-    if(res)alert("verification link send to email")
-  };
+const Register = ({ setToggle }) => {
+  const { register, handleSubmit, formState: { errors } } = useForm()
+
+  const onSubmit = async (data) => {
+    try {
+      await apiInstance.post('/register', data)
+      alert('Registered! Please login.')
+      setToggle(p => !p)
+    } catch (err) {
+      alert(err.response?.data?.message || 'Register failed')
+    }
+  }
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-gray-100 px-4">
       <div className="w-full max-w-md p-8 space-y-6 bg-white rounded-xl shadow-lg">
         <h2 className="text-3xl font-bold text-center text-gray-800">Create Account</h2>
-        <p className="text-center text-gray-500 text-sm">Join us today! It only takes a minute.</p>
-        
+        <p className="text-center text-gray-500">Sign up to get started</p>
+
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-          
-          {/* Username Field */}
           <div>
-            <label className="block mb-1 text-sm font-medium text-gray-700">Username</label>
-            <input 
-              {...register("username", { required: "Username is required", minLength: { value: 3, message: "Min length is 3" } })}
-              type="text" 
-              placeholder="johndoe123"
-              className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:outline-none transition ${errors.username ? 'border-red-500 focus:ring-red-200' : 'border-gray-300 focus:ring-green-500'}`}
+            <label className="block mb-1 text-sm font-medium text-gray-700">Name</label>
+            <input
+              {...register('name', { required: 'Name is required' })}
+              type="text"
+              placeholder="John Doe"
+              className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:outline-none transition ${errors.name ? 'border-red-500' : 'border-gray-300 focus:ring-blue-500'}`}
             />
-            {errors.username && <span className="text-xs text-red-500 mt-1">{errors.username.message}</span>}
+            {errors.name && <p className="mt-1 text-xs text-red-500">{errors.name.message}</p>}
           </div>
 
-          {/* Email Field */}
           <div>
-            <label className="block mb-1 text-sm font-medium text-gray-700">Email Address</label>
-            <input 
-              {...register("email", { 
-                required: "Email is required", 
-                pattern: { value: /^\S+@\S+$/i, message: "Invalid email format" } 
+            <label className="block mb-1 text-sm font-medium text-gray-700">Email</label>
+            <input
+              {...register('email', {
+                required: 'Email is required',
+                pattern: { value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i, message: 'Invalid email' }
               })}
-              type="email" 
-              placeholder="name@company.com"
-              className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:outline-none transition ${errors.email ? 'border-red-500 focus:ring-red-200' : 'border-gray-300 focus:ring-green-500'}`}
+              type="email"
+              placeholder="you@example.com"
+              className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:outline-none transition ${errors.email ? 'border-red-500' : 'border-gray-300 focus:ring-blue-500'}`}
             />
-            {errors.email && <span className="text-xs text-red-500 mt-1">{errors.email.message}</span>}
+            {errors.email && <p className="mt-1 text-xs text-red-500">{errors.email.message}</p>}
           </div>
 
-          {/* Password Field */}
           <div>
             <label className="block mb-1 text-sm font-medium text-gray-700">Password</label>
-            <input 
-              {...register("password", { required: "Password is required", minLength: { value: 6, message: "Must be at least 6 characters" } })}
-              type="password" 
+            <input
+              {...register('password', {
+                required: 'Password is required',
+                minLength: { value: 6, message: 'Min 6 characters' }
+              })}
+              type="password"
               placeholder="••••••••"
-              className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:outline-none transition ${errors.password ? 'border-red-500 focus:ring-red-200' : 'border-gray-300 focus:ring-green-500'}`}
+              className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:outline-none transition ${errors.password ? 'border-red-500' : 'border-gray-300 focus:ring-blue-500'}`}
             />
-            {errors.password && <span className="text-xs text-red-500 mt-1">{errors.password.message}</span>}
+            {errors.password && <p className="mt-1 text-xs text-red-500">{errors.password.message}</p>}
           </div>
 
-          {/* Submit Button */}
-          <button 
-            type="submit"
-            className="w-full py-3 font-semibold text-white bg-green-600 rounded-lg hover:bg-green-700 transition duration-300 shadow-md"
-          >
-            Send Verification to Email
+          <button type="submit" className="w-full py-3 font-semibold text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition">
+            Sign Up
           </button>
         </form>
 
         <p className="text-sm text-center text-gray-600">
-          Already have an account?{" "}
-          <span 
-            onClick={() => setToggle((prev) => !prev)} 
-            className="text-green-600 font-medium hover:underline cursor-pointer"
-          >
-            Log in
+          Already have an account?{' '}
+          <span onClick={() => setToggle(p => !p)} className="text-blue-600 font-medium hover:underline cursor-pointer">
+            Sign in
           </span>
         </p>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default Register;
+export default Register

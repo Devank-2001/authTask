@@ -51,20 +51,17 @@ const verifyEmailController = async (req, res) => {
     const user = await User.findOne({ email: decoded.email });
 
     if (!user) {
-      return res.status(404).json({
-        message: "User not Found",
-      });
+      return res.redirect(`${process.env.FRONTEND_URL}?verified=false`)
     }
 
     user.isVerified = true;
-
     await user.save();
 
-    res.json({
-      message: "Email verified successfully",
-    });
+   
+    res.redirect(`${process.env.FRONTEND_URL}?verified=true`)
+
   } catch (error) {
-    res.status(400).json({ message: "Server error in email" });
+    res.redirect(`${process.env.FRONTEND_URL}?verified=false`)
   }
 };
 
@@ -103,9 +100,10 @@ res.cookie("token", token, {
   maxAge: 24 * 60 * 60 * 1000
 });
 
-res.json({
-  message: "Login successful"
-});
+res.json({ 
+  message: 'Login successful', 
+  user: { id: user._id, name: user.name, email: user.email }  
+})
   } catch (error) {
     res.status(500).json({
       message: "Server error",

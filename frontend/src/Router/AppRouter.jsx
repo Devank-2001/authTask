@@ -1,27 +1,28 @@
-
-import { createBrowserRouter, RouterProvider } from "react-router"
-import App from "../App"
+import { createBrowserRouter, RouterProvider } from "react-router-dom"
 import HomePage from "../pages/HomePage"
 import AuthPage from "../pages/AuthPage"
 import ProtectedRoute from "../components/ProtectedRoute"
 
+// ✅ Define router OUTSIDE the component
+const router = createBrowserRouter([
+    {
+        path: "/",
+        element: <AuthPage />
+    },
+    {
+        path: "/profile",
+        element: <ProtectedRoute />,
+        children: [
+            {
+                index: true,
+                element: <HomePage />
+            }
+        ]
+    }
+])
+
 const AppRouter = () => {
-    const router = createBrowserRouter([
-        {
-            path: "/",
-            element:<AuthPage/>
-        }, {
-            path: "/profile",
-            element: <ProtectedRoute />,
-            children: [
-                {
-                    index: true,
-                    element:<HomePage/>
-                }
-            ]
-      }
-    ])
-    return <RouterProvider router={router}/>
+    return <RouterProvider router={router} />
 }
 
 export default AppRouter

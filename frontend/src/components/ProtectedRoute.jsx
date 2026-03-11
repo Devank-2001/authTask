@@ -1,13 +1,11 @@
-import { Navigate, Outlet } from "react-router";
+import { Navigate, Outlet } from 'react-router-dom'
 
 const ProtectedRoute = () => {
-  let LSD = JSON.parse(localStorage.getItem("user"));
-  if (!LSD.isVerified) {
-    alert("Access denied");
-    return <Navigate to={"/"}/>
-  }
-  
-  return <Outlet/>
+  const userStr = localStorage.getItem('user')
+  if (!userStr) return <Navigate to="/" replace />
+
+  const user = JSON.parse(userStr)
+  return user ? <Outlet /> : <Navigate to="/" replace />
 }
 
 export default ProtectedRoute
